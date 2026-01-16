@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+  <title>Auto Chess</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="game-container">
+    <!-- Header with game info -->
+    <header id="header">
+      <div id="gold-display">
+        <span id="gold-icon">&#x1F4B0;</span>
+        <span id="gold-value">10</span>
+      </div>
+      <div id="round-display">
+        Round: <span id="round-value">1</span>
+      </div>
+      <div id="health-display">
+        HP: <span id="health-value">100</span>
+      </div>
+    </header>
+
+    <!-- Shop area -->
+    <section id="shop">
+      <div id="shop-header">
+        <span id="shop-title">Shop</span>
+        <button id="refresh-button">Refresh (2g)</button>
+      </div>
+      <div id="shop-units">
+        <!-- Shop units rendered here -->
+      </div>
+    </section>
+
+    <!-- Enemy board (top half) -->
+    <section id="enemy-area">
+      <div id="enemy-units">
+        <!-- Enemy units rendered here during combat -->
+      </div>
+    </section>
+
+    <!-- Game board (8x4 grid - player's side) -->
+    <section id="board">
+      <!-- Row 0 (closest to enemy) -->
+      <div id="cell-0-0" data-row="0" data-col="0"></div>
+      <div id="cell-0-1" data-row="0" data-col="1"></div>
+      <div id="cell-0-2" data-row="0" data-col="2"></div>
+      <div id="cell-0-3" data-row="0" data-col="3"></div>
+      <div id="cell-0-4" data-row="0" data-col="4"></div>
+      <div id="cell-0-5" data-row="0" data-col="5"></div>
+      <div id="cell-0-6" data-row="0" data-col="6"></div>
+      <div id="cell-0-7" data-row="0" data-col="7"></div>
+
+      <!-- Row 1 -->
+      <div id="cell-1-0" data-row="1" data-col="0"></div>
+      <div id="cell-1-1" data-row="1" data-col="1"></div>
+      <div id="cell-1-2" data-row="1" data-col="2"></div>
+      <div id="cell-1-3" data-row="1" data-col="3"></div>
+      <div id="cell-1-4" data-row="1" data-col="4"></div>
+      <div id="cell-1-5" data-row="1" data-col="5"></div>
+      <div id="cell-1-6" data-row="1" data-col="6"></div>
+      <div id="cell-1-7" data-row="1" data-col="7"></div>
+
+      <!-- Row 2 -->
+      <div id="cell-2-0" data-row="2" data-col="0"></div>
+      <div id="cell-2-1" data-row="2" data-col="1"></div>
+      <div id="cell-2-2" data-row="2" data-col="2"></div>
+      <div id="cell-2-3" data-row="2" data-col="3"></div>
+      <div id="cell-2-4" data-row="2" data-col="4"></div>
+      <div id="cell-2-5" data-row="2" data-col="5"></div>
+      <div id="cell-2-6" data-row="2" data-col="6"></div>
+      <div id="cell-2-7" data-row="2" data-col="7"></div>
+
+      <!-- Row 3 (closest to bench) -->
+      <div id="cell-3-0" data-row="3" data-col="0"></div>
+      <div id="cell-3-1" data-row="3" data-col="1"></div>
+      <div id="cell-3-2" data-row="3" data-col="2"></div>
+      <div id="cell-3-3" data-row="3" data-col="3"></div>
+      <div id="cell-3-4" data-row="3" data-col="4"></div>
+      <div id="cell-3-5" data-row="3" data-col="5"></div>
+      <div id="cell-3-6" data-row="3" data-col="6"></div>
+      <div id="cell-3-7" data-row="3" data-col="7"></div>
+    </section>
+
+    <!-- Bench (8 slots) -->
+    <section id="bench">
+      <div id="bench-slot-0" data-slot="0"></div>
+      <div id="bench-slot-1" data-slot="1"></div>
+      <div id="bench-slot-2" data-slot="2"></div>
+      <div id="bench-slot-3" data-slot="3"></div>
+      <div id="bench-slot-4" data-slot="4"></div>
+      <div id="bench-slot-5" data-slot="5"></div>
+      <div id="bench-slot-6" data-slot="6"></div>
+      <div id="bench-slot-7" data-slot="7"></div>
+    </section>
+
+    <!-- Fight button -->
+    <section id="action-bar">
+      <button id="fight-button">FIGHT!</button>
+    </section>
+
+    <!-- Game over overlay -->
+    <div id="game-over-overlay" style="display: none;">
+      <div id="game-over-content">
+        <h2 id="game-over-title">Game Over</h2>
+        <p id="game-over-message"></p>
+        <button id="restart-button">Play Again</button>
+      </div>
+    </div>
+
+    <!-- Combat log (optional, for debugging) -->
+    <div id="combat-log" style="display: none;">
+      <div id="combat-log-content"></div>
+    </div>
+  </div>
+
+  <!-- Scripts in dependency order -->
+  <script src="gameState.js"></script>
+  <script src="units.js"></script>
+  <script src="shop.js"></script>
+  <script src="enemyAI.js"></script>
+  <script src="placement.js"></script>
+  <script src="combat.js"></script>
+  <script src="renderer.js"></script>
+  <script src="gameLoop.js"></script>
+</body>
+</html>
