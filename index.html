@@ -22,22 +22,47 @@
       </div>
     </header>
 
-    <!-- Shop area -->
-    <section id="shop">
-      <div id="shop-header">
-        <span id="shop-title">Shop</span>
-        <button id="refresh-button">Refresh (2g)</button>
-      </div>
-      <div id="shop-units">
-        <!-- Shop units rendered here -->
-      </div>
-    </section>
+    <!-- Enemy board (8x4 grid - enemy's side, mirrored) -->
+    <section id="enemy-board">
+      <!-- Row 3 (furthest from player) -->
+      <div id="enemy-cell-3-0" data-row="3" data-col="0"></div>
+      <div id="enemy-cell-3-1" data-row="3" data-col="1"></div>
+      <div id="enemy-cell-3-2" data-row="3" data-col="2"></div>
+      <div id="enemy-cell-3-3" data-row="3" data-col="3"></div>
+      <div id="enemy-cell-3-4" data-row="3" data-col="4"></div>
+      <div id="enemy-cell-3-5" data-row="3" data-col="5"></div>
+      <div id="enemy-cell-3-6" data-row="3" data-col="6"></div>
+      <div id="enemy-cell-3-7" data-row="3" data-col="7"></div>
 
-    <!-- Enemy board (top half) -->
-    <section id="enemy-area">
-      <div id="enemy-units">
-        <!-- Enemy units rendered here during combat -->
-      </div>
+      <!-- Row 2 -->
+      <div id="enemy-cell-2-0" data-row="2" data-col="0"></div>
+      <div id="enemy-cell-2-1" data-row="2" data-col="1"></div>
+      <div id="enemy-cell-2-2" data-row="2" data-col="2"></div>
+      <div id="enemy-cell-2-3" data-row="2" data-col="3"></div>
+      <div id="enemy-cell-2-4" data-row="2" data-col="4"></div>
+      <div id="enemy-cell-2-5" data-row="2" data-col="5"></div>
+      <div id="enemy-cell-2-6" data-row="2" data-col="6"></div>
+      <div id="enemy-cell-2-7" data-row="2" data-col="7"></div>
+
+      <!-- Row 1 -->
+      <div id="enemy-cell-1-0" data-row="1" data-col="0"></div>
+      <div id="enemy-cell-1-1" data-row="1" data-col="1"></div>
+      <div id="enemy-cell-1-2" data-row="1" data-col="2"></div>
+      <div id="enemy-cell-1-3" data-row="1" data-col="3"></div>
+      <div id="enemy-cell-1-4" data-row="1" data-col="4"></div>
+      <div id="enemy-cell-1-5" data-row="1" data-col="5"></div>
+      <div id="enemy-cell-1-6" data-row="1" data-col="6"></div>
+      <div id="enemy-cell-1-7" data-row="1" data-col="7"></div>
+
+      <!-- Row 0 (closest to player) -->
+      <div id="enemy-cell-0-0" data-row="0" data-col="0"></div>
+      <div id="enemy-cell-0-1" data-row="0" data-col="1"></div>
+      <div id="enemy-cell-0-2" data-row="0" data-col="2"></div>
+      <div id="enemy-cell-0-3" data-row="0" data-col="3"></div>
+      <div id="enemy-cell-0-4" data-row="0" data-col="4"></div>
+      <div id="enemy-cell-0-5" data-row="0" data-col="5"></div>
+      <div id="enemy-cell-0-6" data-row="0" data-col="6"></div>
+      <div id="enemy-cell-0-7" data-row="0" data-col="7"></div>
     </section>
 
     <!-- Game board (8x4 grid - player's side) -->
@@ -93,6 +118,17 @@
       <div id="bench-slot-5" data-slot="5"></div>
       <div id="bench-slot-6" data-slot="6"></div>
       <div id="bench-slot-7" data-slot="7"></div>
+    </section>
+
+    <!-- Shop area (moved below bench for better buy-to-place flow) -->
+    <section id="shop">
+      <div id="shop-header">
+        <span id="shop-title">Shop</span>
+        <button id="refresh-button">Refresh (2g)</button>
+      </div>
+      <div id="shop-units">
+        <!-- Shop units rendered here -->
+      </div>
     </section>
 
     <!-- Fight button -->

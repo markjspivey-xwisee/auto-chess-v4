@@ -26,11 +26,32 @@ const enemyAI = (function() {
     return available;
   }
 
+  // Generate grid positions for enemies (front rows first, spread across columns)
+  function generatePositions(count) {
+    const positions = [];
+    const columns = 8;
+    
+    // Start from row 0 (closest to player) and spread across columns
+    // Use center-out placement for better visual distribution
+    const columnOrder = [3, 4, 2, 5, 1, 6, 0, 7]; // Center columns first
+    
+    let placed = 0;
+    for (let row = 0; row < 4 && placed < count; row++) {
+      for (let i = 0; i < columns && placed < count; i++) {
+        positions.push({ row: row, col: columnOrder[i] });
+        placed++;
+      }
+    }
+    
+    return positions;
+  }
+
   // Generate enemies for a round
   function generateEnemies(round) {
     const config = roundConfig[round] || { count: Math.min(6, round), maxTier: 5 };
     const availableTypes = getUnitsForTier(config.maxTier);
     const enemies = [];
+    const positions = generatePositions(config.count);
 
     for (let i = 0; i < config.count; i++) {
       // Pick random type from available
@@ -41,9 +62,13 @@ const enemyAI = (function() {
       enemy.isEnemy = true;
       enemy.id = `enemy-${enemy.id}`;
 
-      // Position enemies in a line (x = column, y = row from top)
-      enemy.x = i;
-      enemy.y = 0; // Top of enemy area
+      // Assign grid position (row and col)
+      enemy.row = positions[i].row;
+      enemy.col = positions[i].col;
+      
+      // Keep x/y for backward compatibility with combat system
+      enemy.x = positions[i].col;
+      enemy.y = positions[i].row;
 
       // Scale enemy stats slightly with round
       const scaleFactor = 1 + (round - 1) * 0.1;

@@ -1,4 +1,4 @@
-// Combat System
+﻿// Combat System
 // Handles unit movement, targeting, attacking, and damage calculation
 
 const combat = (function() {
@@ -20,15 +20,32 @@ const combat = (function() {
   }
 
   // Find nearest enemy for a unit
+  // Prioritizes front-line units (row 0 first), then uses distance as tiebreaker
   function findNearestEnemy(unit, enemies) {
     if (!enemies || enemies.length === 0) return null;
 
+    // Filter alive enemies
+    const aliveEnemies = enemies.filter(e => e.currentHp > 0);
+    if (aliveEnemies.length === 0) return null;
+
+    // Find the minimum row (front-line)
+    let minRow = Infinity;
+    for (const enemy of aliveEnemies) {
+      const row = enemy.row !== undefined ? enemy.row : 0;
+      if (row < minRow) minRow = row;
+    }
+
+    // Get all enemies in the front-most row
+    const frontLineEnemies = aliveEnemies.filter(e => {
+      const row = e.row !== undefined ? e.row : 0;
+      return row === minRow;
+    });
+
+    // Among front-line enemies, find the nearest by distance
     let nearest = null;
     let nearestDist = Infinity;
 
-    for (const enemy of enemies) {
-      if (enemy.currentHp <= 0) continue;
-
+    for (const enemy of frontLineEnemies) {
       const dist = getDistance(unit, enemy);
       if (dist < nearestDist) {
         nearestDist = dist;
@@ -94,7 +111,10 @@ const combat = (function() {
       for (let col = 0; col < 8; col++) {
         const unit = board[row][col];
         if (unit) {
-          // Set combat position (row 3 = front line, closer to enemies)
+          // Set grid position for targeting (row 0 = front line for player, closest to enemy)
+          unit.row = row;
+          unit.col = col;
+          // Set combat position for distance calculations
           unit.x = col;
           unit.y = 4 + (3 - row); // Player units start at y=4-7 (below enemies)
           unit.lastAttackTime = 0;
@@ -104,12 +124,16 @@ const combat = (function() {
       }
     }
 
-    // Get enemy units (already have positions)
+    // Get enemy units (already have positions from enemyAI)
     enemyUnits = [...gameState.getEnemyUnits()];
     enemyUnits.forEach(enemy => {
       enemy.lastAttackTime = 0;
-      // Enemies start at y=0-3 (top)
-      if (enemy.y === undefined) enemy.y = 0;
+      // Ensure row/col are set for targeting
+      if (enemy.row === undefined) enemy.row = 0;
+      if (enemy.col === undefined) enemy.col = 0;
+      // Set y position for distance calculations if not set
+      if (enemy.y === undefined) enemy.y = enemy.row;
+      if (enemy.x === undefined) enemy.x = enemy.col;
     });
 
     console.log(`Combat initialized: ${playerUnits.length} player units vs ${enemyUnits.length} enemies`);

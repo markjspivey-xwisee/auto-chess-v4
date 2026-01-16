@@ -141,8 +141,8 @@ test.describe('Auto Chess Gameplay', () => {
     const state = await getGameState(page);
     expect(state.enemyCount).toBeGreaterThan(0);
 
-    // Verify enemy elements visible
-    const enemyUnits = page.locator('#enemy-units .enemy-unit');
+    // Verify enemy elements visible on enemy grid
+    const enemyUnits = page.locator('#enemy-board .enemy-unit');
     const count = await enemyUnits.count();
     expect(count).toBeGreaterThan(0);
   });

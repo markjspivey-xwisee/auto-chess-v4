@@ -122,16 +122,33 @@ const renderer = (function() {
     }
   }
 
-  // Render enemy units
+  // Clear all enemy cells
+  function clearEnemyBoard() {
+    for (let row = 0; row < 4; row++) {
+      for (let col = 0; col < 8; col++) {
+        const cellEl = document.getElementById(`enemy-cell-${row}-${col}`);
+        if (cellEl) {
+          cellEl.innerHTML = '';
+        }
+      }
+    }
+  }
+
+  // Render enemy units on grid
   function renderEnemies(enemies) {
-    const container = document.getElementById('enemy-units');
-    if (!container) return;
+    // Clear all enemy cells first
+    clearEnemyBoard();
 
-    container.innerHTML = '';
-
+    // Place each enemy in its grid cell
     enemies.forEach(enemy => {
-      const enemyEl = createEnemyElement(enemy);
-      container.appendChild(enemyEl);
+      const row = enemy.row !== undefined ? enemy.row : 0;
+      const col = enemy.col !== undefined ? enemy.col : 0;
+      const cellEl = document.getElementById(`enemy-cell-${row}-${col}`);
+
+      if (cellEl) {
+        const enemyEl = createEnemyElement(enemy);
+        cellEl.appendChild(enemyEl);
+      }
     });
   }
 
@@ -275,7 +292,7 @@ const renderer = (function() {
       updateHealth(gameState.getPlayerHealth());
       renderBench(gameState.getBench());
       renderBoard(gameState.getBoard());
-      renderEnemies([]);
+      clearEnemyBoard();
       updateFightButton(true);
     });
 
@@ -295,6 +312,7 @@ const renderer = (function() {
     renderBench,
     renderBoard,
     renderEnemies,
+    clearEnemyBoard,
     updateGold,
     updateRound,
     updateHealth,
