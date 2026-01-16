@@ -1,0 +1,59 @@
+I see that the file write permission hasn't been granted yet. Let me provide you with the task breakdown summary while we wait for permission:
+
+---
+
+## 📋 Task Breakdown Summary: Production-Ready Auto Chess Game
+
+I've created a comprehensive 12-task plan covering all required files with proper dependencies and execution order.
+
+### Execution Phases (6 Phases):
+
+#### **Phase 1 - Foundation (Parallel)**
+| Task | File | Description |
+|------|------|-------------|
+| task-01 | gameState.js | Central state manager with event emitter |
+| task-02 | units.js | Unit definitions and factory function |
+| task-09 | index.html | HTML structure with #id selectors |
+
+#### **Phase 2 - Core Systems (Parallel)**
+| Task | File | Description |
+|------|------|-------------|
+| task-03 | shop.js | Shop with 5 slots, buy/refresh |
+| task-04 | placement.js | Drag-drop + touch support |
+| task-05 | enemyAI.js | Enemy spawning scaled by round |
+| task-08 | renderer.js | UI updates via event subscription |
+| task-10 | styles.css | Mobile-first responsive CSS |
+
+#### **Phase 3 - Combat**
+| Task | File | Description |
+|------|------|-------------|
+| task-06 | combat.js | Combat with movement and damage |
+
+#### **Phase 4 - Game Flow**
+| Task | File | Description |
+|------|------|-------------|
+| task-07 | gameLoop.js | Game flow coordinator, FIGHT button |
+
+#### **Phase 5 - Integration**
+| Task | File | Description |
+|------|------|-------------|
+| task-11 | gameLoop.js | Wire all systems, DOMContentLoaded init |
+
+#### **Phase 6 - Testing**
+| Task | File | Description |
+|------|------|-------------|
+| task-12 | tests/gameplay-test.js | Playwright end-to-end tests |
+
+### Key Constraints Applied:
+- ✅ **#id selectors exclusively** (lesson from v2)
+- ✅ **FIGHT button triggers combat** (not timer-based)
+- ✅ **All systems on window.*** for testing
+- ✅ **Mobile-first with touch events**
+- ✅ **Clear dependency chain**
+
+### Critical Path:
+```
+gameState → shop/placement/enemyAI → combat → gameLoop → integration → tests
+```
+
+Once permission is granted, the tasks.json file will be written with full acceptance criteria for each task, ready for the Coder Agents to execute.

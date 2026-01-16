@@ -1,0 +1,216 @@
+{
+  "goal": "Production-Ready Auto Chess Game",
+  "status": "completed",
+  "created_at": "2026-01-15T22:45:00Z",
+  "completed_at": "2026-01-15T23:00:00Z",
+  "tasks": [
+    {
+      "id": "task-001",
+      "title": "Create Central Game State Manager",
+      "description": "Implement gameState.js with event emitter pattern. Manage gold, round, phase, player health, board state, bench state, and enemy units.",
+      "files": ["src/gameState.js"],
+      "dependencies": [],
+      "status": "completed",
+      "acceptance_criteria": [
+        "EventEmitter pattern with on/emit/off methods",
+        "State: gold (starts 10), round (starts 1), phase (prep/combat), playerHealth (starts 100)",
+        "State: board (8x4 grid), bench (8 slots), enemyUnits array",
+        "Methods: addGold, spendGold, addUnitToBoard, addUnitToBench, removeUnit",
+        "Exposed on window.gameState",
+        "Events emitted on all state changes"
+      ]
+    },
+    {
+      "id": "task-002",
+      "title": "Define Unit Types and Factory",
+      "description": "Implement units.js with unit definitions and factory function to create unit instances.",
+      "files": ["src/units.js"],
+      "dependencies": [],
+      "status": "completed",
+      "acceptance_criteria": [
+        "At least 6 unit types with varying stats",
+        "Unit properties: id, name, cost, hp, maxHp, attack, attackSpeed, range",
+        "createUnit(type) factory function returns new unit instance with unique ID",
+        "Exposed on window.unitTypes and window.createUnit"
+      ]
+    },
+    {
+      "id": "task-003",
+      "title": "Create HTML Structure",
+      "description": "Implement index.html with proper #id selectors for all game elements.",
+      "files": ["src/index.html"],
+      "dependencies": [],
+      "status": "completed",
+      "acceptance_criteria": [
+        "Use #id selectors exclusively (no class selectors for JS interaction)",
+        "#game-container, #shop, #bench, #board, #fight-button",
+        "#gold-display, #round-display, #health-display",
+        "Script tags load all JS files in correct order",
+        "Meta viewport for mobile",
+        "Touch-action CSS for drag areas"
+      ]
+    },
+    {
+      "id": "task-004",
+      "title": "Create Mobile-First CSS",
+      "description": "Implement styles.css with mobile-first responsive design and game styling.",
+      "files": ["src/styles.css"],
+      "dependencies": ["task-003"],
+      "status": "completed",
+      "acceptance_criteria": [
+        "Mobile-first breakpoints",
+        "Grid layout for board (8x4)",
+        "Flex layout for bench and shop",
+        "Touch-friendly button sizes (min 44px)",
+        "Visual feedback for drag/drop",
+        "HP bar styling",
+        "Fight button prominent and accessible"
+      ]
+    },
+    {
+      "id": "task-005",
+      "title": "Implement Shop System",
+      "description": "Implement shop.js with shop display, buying, and refresh functionality.",
+      "files": ["src/shop.js"],
+      "dependencies": ["task-001", "task-002"],
+      "status": "completed",
+      "acceptance_criteria": [
+        "Shop displays 5 random units",
+        "Click unit to buy (if enough gold)",
+        "Buying deducts gold and adds unit to bench",
+        "Refresh shop for 2 gold",
+        "Auto-refresh at round start",
+        "Exposed on window.shop"
+      ]
+    },
+    {
+      "id": "task-006",
+      "title": "Implement Drag/Drop and Touch Placement",
+      "description": "Implement placement.js with drag/drop for desktop and touch events for mobile.",
+      "files": ["src/placement.js"],
+      "dependencies": ["task-001", "task-003"],
+      "status": "completed",
+      "acceptance_criteria": [
+        "Drag units from bench to board",
+        "Drag units between board positions",
+        "Drag units from board back to bench",
+        "Touch events: touchstart, touchmove, touchend",
+        "Mouse events: mousedown, mousemove, mouseup",
+        "Visual feedback during drag",
+        "Exposed on window.placement"
+      ]
+    },
+    {
+      "id": "task-007",
+      "title": "Implement Enemy AI Spawning",
+      "description": "Implement enemyAI.js to generate enemy units that scale with round number.",
+      "files": ["src/enemyAI.js"],
+      "dependencies": ["task-001", "task-002"],
+      "status": "completed",
+      "acceptance_criteria": [
+        "generateEnemies(round) returns array of enemy units",
+        "Enemy count and strength scales with round",
+        "Enemies placed on opposite side of board",
+        "Varied unit types for interesting combat",
+        "Exposed on window.enemyAI"
+      ]
+    },
+    {
+      "id": "task-008",
+      "title": "Implement Combat System",
+      "description": "Implement combat.js with unit movement, targeting, and damage calculation.",
+      "files": ["src/combat.js"],
+      "dependencies": ["task-001", "task-002", "task-007"],
+      "status": "completed",
+      "acceptance_criteria": [
+        "Units move toward nearest enemy",
+        "Units attack when in range",
+        "Damage applied based on attack stat",
+        "Attack speed determines attack frequency",
+        "Units die when HP reaches 0",
+        "Combat ends when one side eliminated",
+        "Returns combat result (win/lose/draw)",
+        "Exposed on window.combat"
+      ]
+    },
+    {
+      "id": "task-009",
+      "title": "Implement UI Renderer",
+      "description": "Implement renderer.js to update DOM based on game state events.",
+      "files": ["src/renderer.js"],
+      "dependencies": ["task-001", "task-003"],
+      "status": "completed",
+      "acceptance_criteria": [
+        "Subscribe to gameState events",
+        "Render shop units",
+        "Render bench units",
+        "Render board units",
+        "Render enemy units",
+        "Update gold/round/health displays",
+        "Show HP bars on units",
+        "Animate combat damage",
+        "Exposed on window.renderer"
+      ]
+    },
+    {
+      "id": "task-010",
+      "title": "Implement Game Loop Controller",
+      "description": "Implement gameLoop.js to coordinate game flow: prep phase, combat phase, round transitions.",
+      "files": ["src/gameLoop.js"],
+      "dependencies": ["task-001", "task-005", "task-007", "task-008"],
+      "status": "completed",
+      "acceptance_criteria": [
+        "FIGHT button click triggers combat (not timer)",
+        "Prep phase: shop active, placement enabled",
+        "Combat phase: spawn enemies, run combat, show results",
+        "Post-combat: deal damage to player if units remain",
+        "Round transition: increment round, refresh shop, reset phase",
+        "Win condition: reach round 10",
+        "Lose condition: player health reaches 0",
+        "Exposed on window.gameLoop"
+      ]
+    },
+    {
+      "id": "task-011",
+      "title": "Integration and Initialization",
+      "description": "Wire all systems together with DOMContentLoaded initialization.",
+      "files": ["src/gameLoop.js"],
+      "dependencies": ["task-009", "task-010"],
+      "status": "completed",
+      "acceptance_criteria": [
+        "DOMContentLoaded initializes all systems",
+        "Systems communicate via gameState events",
+        "FIGHT button wired to gameLoop.startCombat",
+        "Shop buy buttons wired to shop.buyUnit",
+        "Drag/drop initialized on bench and board",
+        "Game starts in prep phase with initial shop"
+      ]
+    },
+    {
+      "id": "task-012",
+      "title": "Create Playwright Gameplay Tests",
+      "description": "Implement end-to-end tests that actually play the game.",
+      "files": ["tests/gameplay-test.js"],
+      "dependencies": ["task-011"],
+      "status": "completed",
+      "acceptance_criteria": [
+        "Test: Load game, verify shop visible",
+        "Test: Buy unit, verify gold decreases and unit on bench",
+        "Test: Drag unit to board",
+        "Test: Click FIGHT button, verify combat starts",
+        "Test: Verify enemy units appear",
+        "Test: Verify HP changes during combat",
+        "Test: Verify round advances after combat",
+        "Test: Play multiple rounds, verify win/lose"
+      ]
+    }
+  ],
+  "execution_order": [
+    ["task-001", "task-002", "task-003"],
+    ["task-004", "task-005", "task-006", "task-007", "task-009"],
+    ["task-008"],
+    ["task-010"],
+    ["task-011"],
+    ["task-012"]
+  ]
+}

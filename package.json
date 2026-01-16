@@ -1,0 +1,17 @@
+{
+  "name": "auto-chess-v4",
+  "version": "1.0.0",
+  "description": "Production-ready browser-based auto chess game",
+  "main": "src/index.html",
+  "scripts": {
+    "start": "npx http-server src -p 8080 -c-1",
+    "test": "npx playwright test",
+    "test:headed": "npx playwright test --headed"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.40.0",
+    "http-server": "^14.1.1"
+  },
+  "keywords": ["auto-chess", "game", "browser-game"],
+  "license": "MIT"
+}

@@ -1,0 +1,9 @@
+I need write permission to create the index.html file. Could you please grant write permission to the `D:/devstuff/auto-chess-v4/src/` directory so I can create the HTML file?
+
+The file I'm ready to create includes:
+- **Mobile viewport** meta tag with `user-scalable=no`
+- **All #id selectors** as required: `#game-container`, `#shop`, `#bench`, `#board`, `#fight-button`, `#gold-display`, `#round-display`, `#health-display`
+- **8x4 board grid** with `#cell-{row}-{col}` IDs and data attributes
+- **8 bench slots** with `#bench-slot-{n}` IDs
+- **Shop area** with `#shop-units` container and `#refresh-button`
+- **Script loading in correct dependency order**: gameState.js first, then units.js, shop.js, enemyAI.js, placement.js, combat.js, renderer.js, and gameLoop.js last
